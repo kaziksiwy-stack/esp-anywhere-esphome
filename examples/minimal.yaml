@@ -1,0 +1,61 @@
+esphome:
+  name: esp-anywhere-example
+
+esp32:
+  board: esp32dev
+  framework:
+    type: esp-idf
+
+logger:
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+time:
+  - platform: sntp
+    id: device_time
+
+http_request:
+  id: firmware_http
+  verify_ssl: true
+
+mqtt:
+  id: mqtt_client
+  broker: !secret mqtt_broker
+  port: 8883
+  username: !secret mqtt_username
+  password: !secret mqtt_password
+  discovery: false
+  birth_message: null
+  will_message: null
+  shutdown_message: null
+  log_topic: null
+  reboot_timeout: 0s
+
+external_components:
+  - source: github://kaziksiwy-stack/esp-anywhere-esphome@v0.1.6
+    components:
+      - esp_anywhere
+    refresh: 1h
+
+switch:
+  - platform: gpio
+    id: remote_led
+    name: On-board LED
+    pin: GPIO2
+
+esp_anywhere:
+  mqtt_id: mqtt_client
+  time_id: device_time
+  http_request_id: firmware_http
+  tenant_id: example_home
+  device_id: example_device_01
+  friendly_name: Example device
+  model: ESP32 DevKit
+  hardware_profile: esp32dev_generic
+  firmware_version: 0.1.6
+  switches:
+    - id: remote_led
+      entity_id: led
+      name: LED

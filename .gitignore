@@ -1,0 +1,10 @@
+.esphome/
+.pioenvs/
+.piolibdeps/
+__pycache__/
+*.py[cod]
+*.bin
+*.elf
+*.hex
+*.uf2
+secrets.yaml
